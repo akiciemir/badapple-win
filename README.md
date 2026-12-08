@@ -1,11 +1,52 @@
-<p align="center"><img src="assets/badapple.png" width="480" alt="Bad Apple!! silhouette frame"></p>
-<h1 align="center">badapple-win</h1>
-<p align="center">Bad Apple!! as ASCII art at 30 fps in your Windows terminal. One line to install, then just type <code>badapple</code>.</p>
-<p align="center">English | <a href="README.tr.md">Türkçe</a></p>
+<a id="readme-top"></a>
 
----
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![License][license-shield]][license-url]
 
-## Features
+<br />
+<div align="center">
+  <a href="https://github.com/akiciemir/badapple-win">
+    <img src="assets/badapple.png" alt="Logo" width="240">
+  </a>
+
+  <h3 align="center">badapple-win</h3>
+
+  <p align="center">
+    Bad Apple!! as ASCII art at 30 fps in your Windows terminal. One line to install, then just type <code>badapple</code>.
+    <br />
+    <a href="#usage"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/akiciemir/badapple-win/issues/new?labels=bug">Report Bug</a>
+    &middot;
+    <a href="https://github.com/akiciemir/badapple-win/issues/new?labels=enhancement">Request Feature</a>
+    <br />
+    English | <a href="README.tr.md">Türkçe</a>
+  </p>
+</div>
+
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li><a href="#about-the-project">About The Project</a><ul><li><a href="#built-with">Built With</a></li></ul></li>
+    <li><a href="#getting-started">Getting Started</a><ul><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#installation">Installation</a></li></ul></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+<a id="about-the-project"></a>
+
+## About The Project
+
+### Features
 
 - Plays the Bad Apple!! PV as ASCII art at 30 fps in the terminal. Press Ctrl+C to stop.
 - One-line install. No admin rights, no restart, no manual PATH editing.
@@ -14,14 +55,33 @@
 - Best with Windows Terminal and a monospace font like Cascadia Mono; maximize the window for a sharper picture.
 - This repo is only the installer; the player is the `badapple` package on PyPI.
 
-## Requirements
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="built-with"></a>
+
+### Built With
+
+* [![PowerShell][PowerShell-badge]][PowerShell-url]
+* [![Python][Python-badge]][Python-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="getting-started"></a>
+
+## Getting Started
+
+<a id="prerequisites"></a>
+
+### Prerequisites
 
 - Windows 10 or Windows 11.
 - Windows PowerShell 5.1 or PowerShell 7. No admin rights.
 - Python 3.9+; the installer installs Python 3.13 per-user if none is found.
 - ~600 MB free disk space; ~1 GB if Python must be installed.
 
-## Install
+<a id="installation"></a>
+
+### Installation
 
 Open **PowerShell** (Windows Terminal recommended) and paste:
 
@@ -37,7 +97,7 @@ badapple
 
 That's it. No admin rights, no restart, no manual PATH editing.
 
-## What the installer takes care of
+#### What the installer takes care of
 
 You don't need anything installed beforehand. The script checks everything and fixes what it can:
 
@@ -61,6 +121,27 @@ You don't need anything installed beforehand. The script checks everything and f
 | **Running it twice** | Safe. It updates instead of duplicating anything |
 | **Something fails** | Shows a clear message. It never closes your window |
 
+#### Update
+
+Run the install line again. It upgrades the package and refreshes the command.
+
+#### Uninstall
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/akiciemir/badapple-win/main/install.ps1))) -Uninstall
+```
+
+This removes the `badapple` command, its PATH entry, the profile hook and the `badapple` PyPI package.
+Python, numpy and opencv-python are left installed, because other programs may use them. To remove those too:
+
+```powershell
+python -m pip uninstall numpy opencv-python
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="usage"></a>
+
 ## Usage
 
 ```powershell
@@ -76,7 +157,7 @@ For the best result:
 - Use a monospace font like **Cascadia Mono**
 - Maximize the window. More columns give a sharper picture
 
-## Options
+### Options
 
 If you run the script as a script block, you can pass switches:
 
@@ -93,24 +174,7 @@ If you run the script as a script block, you can pass switches:
 
 The environment variables also work with the normal `irm ... | iex` line.
 
-## Update
-
-Run the install line again. It upgrades the package and refreshes the command.
-
-## Uninstall
-
-```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/akiciemir/badapple-win/main/install.ps1))) -Uninstall
-```
-
-This removes the `badapple` command, its PATH entry, the profile hook and the `badapple` PyPI package.
-Python, numpy and opencv-python are left installed, because other programs may use them. To remove those too:
-
-```powershell
-python -m pip uninstall numpy opencv-python
-```
-
-## What exactly does it change?
+### What exactly does it change?
 
 Piping a script from the internet into your shell deserves caution, so here is the full list:
 
@@ -136,7 +200,7 @@ notepad install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-## Troubleshooting
+### Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -151,7 +215,62 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 Still stuck? [Open an issue](https://github.com/akiciemir/badapple-win/issues) and paste the full output.
 
-## Credits
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="roadmap"></a>
+
+## Roadmap
+
+- [x] One-line installer that sets up Python and PATH
+- [x] Update and uninstall scripts
+
+See the [open issues](https://github.com/akiciemir/badapple-win/issues) for a full list of proposed features (and known issues).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="contributing"></a>
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, then:
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'feat: add AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### Top contributors:
+
+<a href="https://github.com/akiciemir/badapple-win/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=akiciemir/badapple-win" alt="contrib.rocks image" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="license"></a>
+
+## License
+
+Distributed under the MIT License. See [`LICENSE.md`](LICENSE.md) for more information.
+
+The `badapple` package, the song and the video belong to their respective owners.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="contact"></a>
+
+## Contact
+
+Emir Akıcı - [akici.is-a.dev](https://akici.is-a.dev) - [@akiciemir](https://github.com/akiciemir)
+
+Project Link: [https://github.com/akiciemir/badapple-win](https://github.com/akiciemir/badapple-win)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="acknowledgments"></a>
+
+## Acknowledgments
 
 This repo is **only the installer**. The real work belongs to these people:
 
@@ -162,10 +281,22 @@ This repo is **only the installer**. The real work belongs to these people:
 
 The screenshot above is a frame from the Bad Apple!! PV, used for illustration.
 
-## License
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+* [Img Shields](https://shields.io)
 
-The installer script is licensed under [MIT](LICENSE). The `badapple` package, the song and the video belong to their respective owners.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Repository
-
-https://github.com/akiciemir/badapple-win
+[contributors-shield]: https://img.shields.io/github/contributors/akiciemir/badapple-win.svg?style=for-the-badge
+[contributors-url]: https://github.com/akiciemir/badapple-win/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/akiciemir/badapple-win.svg?style=for-the-badge
+[forks-url]: https://github.com/akiciemir/badapple-win/network/members
+[stars-shield]: https://img.shields.io/github/stars/akiciemir/badapple-win.svg?style=for-the-badge
+[stars-url]: https://github.com/akiciemir/badapple-win/stargazers
+[issues-shield]: https://img.shields.io/github/issues/akiciemir/badapple-win.svg?style=for-the-badge
+[issues-url]: https://github.com/akiciemir/badapple-win/issues
+[license-shield]: https://img.shields.io/github/license/akiciemir/badapple-win.svg?style=for-the-badge
+[license-url]: https://github.com/akiciemir/badapple-win/blob/main/LICENSE.md
+[PowerShell-badge]: https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=windowsterminal&logoColor=white
+[PowerShell-url]: https://learn.microsoft.com/powershell/
+[Python-badge]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[Python-url]: https://www.python.org/
